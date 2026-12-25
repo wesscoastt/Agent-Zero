@@ -1,4 +1,4 @@
-const CACHE = 'agent-zero-v23';
+const CACHE = 'agent-zero-v24';
 const STATIC = [
   './index.html',
   './manifest.json',
