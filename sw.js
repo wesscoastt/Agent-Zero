@@ -1,4 +1,4 @@
-const CACHE = 'agent-zero-v27';
+const CACHE = 'agent-zero-v28';
 const STATIC = [
   './index.html',
   './manifest.json',
@@ -34,6 +34,8 @@ self.addEventListener('fetch', e => {
   if (e.request.mode === 'navigate') return;
   if (url.origin !== self.location.origin) return;
   if (e.request.method !== 'GET') return;
+  // Leave the rest of wesscoastt.win alone, such as the account script, so it is never stale
+  if (!url.pathname.startsWith(new URL(self.registration.scope).pathname)) return;
 
   // Cache-first for same-origin static assets
   e.respondWith(
